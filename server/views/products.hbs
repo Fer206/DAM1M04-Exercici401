@@ -1,0 +1,51 @@
+<div class="flex-between">
+    <h2>📦 Productes</h2>
+    <a href="/producteAfegir" class="btn btn-primary">+ Afegir Producte</a>
+</div>
+
+<div class="filters-bar flex-between">
+    <form action="/productes" method="GET" class="search-form">
+        <input type="text" name="cerca" placeholder="Cerca per nom o categoria..." value="{{cerca}}">
+        <button type="submit" class="btn btn-secondary">🔍</button>
+    </form>
+    <button id="toggle-stock-colors" class="btn btn-secondary">Toggle Colors Stock</button>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Categoria</th>
+                <th>Preu</th>
+                <th>Stock</th>
+                <th>Actiu</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody id="products-table-body">
+            {{#each products}}
+            <tr class="product-row" data-stock="{{stock}}">
+                <td>{{name}}</td>
+                <td>{{category}}</td>
+                <td>{{price}} €</td>
+                <td class="stock-cell">{{stock}}</td>
+                <td>{{#if active}}✅{{else}}❌{{/if}}</td>
+                <td>
+                    <a href="/producteEditar?id={{id}}" class="btn btn-small">📝 Editar</a>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination">
+    {{#if hasPrev}}
+    <a href="/productes?pagina={{prevPage}}{{#if cerca}}&cerca={{cerca}}{{/if}}" class="btn btn-secondary">Anterior</a>
+    {{/if}}
+    <span class="page-info">Pàgina {{currentPage}}</span>
+    {{#if hasNext}}
+    <a href="/productes?pagina={{nextPage}}{{#if cerca}}&cerca={{cerca}}{{/if}}" class="btn btn-secondary">Següent</a>
+    {{/if}}
+</div>

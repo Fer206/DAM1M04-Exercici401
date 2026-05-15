@@ -1,0 +1,48 @@
+<div class="form-card">
+    <h2>{{#if product}}📝 Editar{{else}}➕ Afegir{{/if}} Producte</h2>
+    
+    <form id="product-form" action="{{#if product}}/Update{{else}}/create{{/if}}" method="POST">
+        <input type="hidden" name="taula" value="productes">
+        {{#if product}}<input type="hidden" name="id" value="{{product.id}}">{{/if}}
+
+        <div class="form-group">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" value="{{product.name}}" placeholder="Nom del producte">
+            <span class="error-msg hidden" id="error-name">El nom és obligatori y ha de tenir almenys 3 caràcters.</span>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Categoria</label>
+            <input type="text" id="category" name="category" value="{{product.category}}" placeholder="Categoria">
+            <span class="error-msg hidden" id="error-category">La categoria és obligatòria.</span>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Preu (€)</label>
+            <input type="number" id="price" name="price" step="0.01" value="{{product.price}}" placeholder="0.00">
+            <span class="error-msg hidden" id="error-price">El preu ha de ser superior a 0.</span>
+        </div>
+
+        <div class="form-group">
+            <label for="stock">Stock</label>
+            <input type="number" id="stock" name="stock" value="{{product.stock}}" placeholder="0">
+            <span class="error-msg hidden" id="error-stock">L'stock ha de ser un número sencer no negatiu.</span>
+        </div>
+
+        <div class="form-group">
+            <label for="active">Actiu</label>
+            <select id="active" name="active">
+                <option value="1" {{#if product.active}}selected{{/if}}>Sí</option>
+                <option value="0" {{#unless product.active}}selected{{/unless}}>No</option>
+            </select>
+        </div>
+
+        <div class="flex-between">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            {{#if product}}
+            <button type="submit" formAction="/Delete" class="btn btn-danger" onclick="return confirm('Estàs segur?')">Esborrar</button>
+            {{/if}}
+            <a href="/productes" class="btn btn-secondary">Cancel·lar</a>
+        </div>
+    </form>
+</div>

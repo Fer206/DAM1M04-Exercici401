@@ -1,0 +1,53 @@
+<div class="flex-between">
+    <h2>💰 Detall de la Venda #{{sale.id}}</h2>
+    <a href="/vendes" class="btn btn-secondary">Tornar al llistat</a>
+</div>
+
+<div class="dashboard-grid">
+    <div class="kpi-card">
+        <p class="kpi-label">Data de la Venda</p>
+        <p class="kpi-value" style="font-size: 1.2rem;">{{formatDate sale.sale_date}}</p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Client</p>
+        <p class="kpi-value" style="font-size: 1.2rem;">{{#if sale.customer_name}}{{sale.customer_name}}{{else}}Consumidor Final{{/if}}</p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Mètode de Pagament</p>
+        <p class="kpi-value" style="font-size: 1.2rem;">{{sale.payment_method}}</p>
+    </div>
+    <div class="kpi-card">
+        <p class="kpi-label">Total Venda</p>
+        <p class="kpi-value">{{sale.total}} €</p>
+    </div>
+</div>
+
+<h3>Productes Comprats</h3>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Producte</th>
+                <th style="text-align: center;">Quantitat</th>
+                <th style="text-align: right;">Preu Unitari</th>
+                <th style="text-align: right;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each items}}
+            <tr>
+                <td>{{product_name}}</td>
+                <td style="text-align: center;">{{qty}}</td>
+                <td style="text-align: right;">{{unit_price}} €</td>
+                <td style="text-align: right;">{{line_total}} €</td>
+            </tr>
+            {{/each}}
+        </tbody>
+        <tfoot>
+            <tr style="font-weight: bold; font-size: 1.1rem; border-top: 2px solid #ddd;">
+                <td colspan="3" style="text-align: right; padding-top: 15px;">TOTAL FINAL:</td>
+                <td style="text-align: right; padding-top: 15px;">{{sale.total}} €</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>

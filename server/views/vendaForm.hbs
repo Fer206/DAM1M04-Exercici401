@@ -1,0 +1,124 @@
+<div class="form-card" style="max-width: 800px;">
+    <h2>💰 Nova Venda</h2>
+    
+    <form id="sale-form" action="/create" method="POST">
+        <input type="hidden" name="taula" value="vendes">
+        <input type="hidden" id="items_json" name="items_json">
+
+        <div class="form-group">
+            <label for="customer_id">Client</label>
+            <select id="customer_id" name="customer_id" required>
+                <option value="">-- Selecciona un client --</option>
+                {{#each customers}}
+                <option value="{{id}}">{{name}}</option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="payment_method">Mètode de Pagament</label>
+            <select id="payment_method" name="payment_method">
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Transferencia">Transferencia</option>
+            </select>
+        </div>
+
+        <h3>Línies de Producte</h3>
+        <div id="lines-container">
+            <div class="sale-line flex-between" style="gap: 10px; margin-bottom: 10px;">
+                <select class="product-select" style="flex: 2;">
+                    <option value="" data-price="0">-- Selecciona producte --</option>
+                    {{#each products}}
+                    <option value="{{id}}" data-price="{{price}}" data-stock="{{stock}}">{{name}} ({{price}}€) - Stock: {{stock}}</option>
+                    {{/each}}
+                </select>
+                <input type="number" class="qty-input" value="1" min="1" style="flex: 0.5;">
+                <span class="line-price" style="flex: 0.5; text-align: right;">0.00 €</span>
+                <button type="button" class="btn btn-danger btn-remove-line">X</button>
+            </div>
+        </div>
+
+        <button type="button" id="btn-add-line" class="btn btn-secondary" style="margin-bottom: 20px;">+ Afegir Línia</button>
+
+        <div class="total-section" style="text-align: right; font-size: 1.5rem; font-weight: bold; margin-bottom: 20px;">
+            Total: <span id="grand-total">0.00</span> €
+        </div>
+
+        <div class="flex-between">
+            <button type="submit" class="btn btn-primary">Finalitzar Venda</button>
+            <a href="/vendes" class="btn btn-secondary">Cancel·lar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Inyectamos la lógica aquí directamente para mayor control
+    document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('lines-container');
+        const btnAdd = document.getElementById('btn-add-line');
+        const form = document.getElementById('sale-form');
+        const grandTotalSpan = document.getElementById('grand-total');
+
+        function updateTotals() {
+            let grandTotal = 0;
+            document.querySelectorAll('.sale-line').forEach(line => {
+                const select = line.querySelector('.product-select');
+                const qty = line.querySelector('.qty-input').value;
+                const price = select.options[select.selectedIndex].dataset.price || 0;
+                const total = price * qty;
+                line.querySelector('.line-price').textContent = total.toFixed(2) + ' €';
+                grandTotal += total;
+            });
+            grandTotalSpan.textContent = grandTotal.toFixed(2);
+        }
+
+        btnAdd.addEventListener('click', () => {
+            const firstLine = document.querySelector('.sale-line').cloneNode(true);
+            firstLine.querySelector('.product-select').selectedIndex = 0;
+            firstLine.querySelector('.qty-input').value = 1;
+            firstLine.querySelector('.line-price').textContent = '0.00 €';
+            container.appendChild(firstLine);
+            initLineEvents(firstLine);
+        });
+
+        function initLineEvents(line) {
+            line.querySelector('.product-select').addEventListener('change', updateTotals);
+            line.querySelector('.qty-input').addEventListener('input', updateTotals);
+            line.querySelector('.btn-remove-line').addEventListener('click', () => {
+                if (document.querySelectorAll('.sale-line').length > 1) {
+                    line.remove();
+                    updateTotals();
+                }
+            });
+        }
+
+        document.querySelectorAll('.sale-line').forEach(initLineEvents);
+
+        form.addEventListener('submit', (e) => {
+            const items = [];
+            let valid = true;
+            document.querySelectorAll('.sale-line').forEach(line => {
+                const select = line.querySelector('.product-select');
+                const qty = parseInt(line.querySelector('.qty-input').value);
+                const id = select.value;
+                const price = parseFloat(select.options[select.selectedIndex].dataset.price);
+                const stock = parseInt(select.options[select.selectedIndex].dataset.stock);
+
+                if (!id) valid = false;
+                if (qty > stock) {
+                    alert('No hi ha prou stock per un dels productes');
+                    valid = false;
+                }
+                items.push({ id, qty, price });
+            });
+
+            if (!valid) {
+                e.preventDefault();
+                alert('Si us plau, omple correctament totes les línies');
+            } else {
+                document.getElementById('items_json').value = JSON.stringify(items);
+            }
+        });
+    });
+</script>

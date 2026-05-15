@@ -1,0 +1,90 @@
+<div class="flex-between">
+    <h2>📊 Panell de Control</h2>
+    <div class="actions">
+        <div id="tab-dashboard" class="tabs">
+            <button class="tab-btn active" data-tab="kpi">KPI</button>
+            <button class="tab-btn" data-tab="llistats">Llistats</button>
+        </div>
+    </div>
+</div>
+
+<!-- Tab KPI -->
+<div id="content-kpi" class="tab-content">
+    <div class="flex-between">
+        <h3>Indicadors Clau</h3>
+        <button id="toggle-compact" class="btn btn-secondary">Toggle Compacte</button>
+    </div>
+    
+    <div id="kpi-grid" class="dashboard-grid">
+        <div class="kpi-card">
+            <p class="kpi-label">Vendes d'avui</p>
+            <p class="kpi-value">{{kpis.salesToday}} €</p>
+        </div>
+        <div class="kpi-card">
+            <p class="kpi-label">Vendes del mes</p>
+            <p class="kpi-value">{{kpis.salesMonth}} €</p>
+        </div>
+        <div class="kpi-card">
+            <p class="kpi-label">Comandes (Avui/Mes)</p>
+            <p class="kpi-value">{{kpis.ordersToday}} / {{kpis.ordersMonth}}</p>
+        </div>
+        <div class="kpi-card">
+            <p class="kpi-label">Stock baix</p>
+            <p class="kpi-value {{#if kpis.lowStock}}stock-critical{{/if}}">{{kpis.lowStock}}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Tab Llistats -->
+<div id="content-llistats" class="tab-content hidden">
+    <div class="flex-between">
+        <h3>Resum Executiu</h3>
+        <button id="toggle-stock-colors" class="btn btn-secondary">Toggle Colors Stock</button>
+    </div>
+
+    <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="table-container">
+            <h4>Últimes 5 vendes</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Client</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each lastSales}}
+                    <tr>
+                        <td>{{formatDate sale_date}}</td>
+                        <td>{{customer_name}}</td>
+                        <td>{{total}} €</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-container">
+            <h4>Top 5 productes</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Vendes</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody id="top-products-body">
+                    {{#each topProducts}}
+                    <tr class="product-row" data-stock="{{stock}}">
+                        <td>{{name}}</td>
+                        <td>{{total_sold}}</td>
+                        <td class="stock-cell">{{stock}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="flex-between">
+    <h2>💰 Vendes</h2>
+    <a href="/vendaAfegir" class="btn btn-primary">+ Afegir Venda</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Client</th>
+                <th>Mètode</th>
+                <th>Total</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each sales}}
+            <tr>
+                <td>#{{id}}</td>
+                <td>{{formatDate sale_date}}</td>
+                <td>{{customer_name}}</td>
+                <td>{{payment_method}}</td>
+                <td>{{total}} €</td>
+                <td>
+                    <a href="/vendaDetall?id={{id}}" class="btn btn-small">👁️ Veure</a>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination">
+    {{#if hasPrev}}
+    <a href="/vendes?pagina={{prevPage}}" class="btn btn-secondary">Anterior</a>
+    {{/if}}
+    <span class="page-info">Pàgina {{currentPage}}</span>
+    {{#if hasNext}}
+    <a href="/vendes?pagina={{nextPage}}" class="btn btn-secondary">Següent</a>
+    {{/if}}
+</div>

@@ -1,0 +1,54 @@
+<div class="flex-between">
+    <h2>👥 Clients</h2>
+    <a href="/clientAfegir" class="btn btn-primary">+ Afegir Client</a>
+</div>
+
+<div class="filters-bar flex-between">
+    <form action="/clients" method="GET" class="search-form">
+        <input type="text" name="cerca" placeholder="Cerca per nom o email..." value="{{cerca}}">
+        <label style="display:inline; margin-left: 10px;">
+            <input type="checkbox" name="vip" value="1" {{#if vip}}checked{{/if}} onchange="this.form.submit()"> Clients VIP
+        </label>
+        <button type="submit" class="btn btn-secondary">🔍</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Telèfon</th>
+                <th># Compres</th>
+                <th>Total Gastat</th>
+                <th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each customers}}
+            <tr>
+                <td>{{name}}</td>
+                <td>{{email}}</td>
+                <td>{{phone}}</td>
+                <td>{{num_sales}}</td>
+                <td>{{total_spent}} €</td>
+                <td>
+                    <a href="/clientFitxa?id={{id}}" class="btn btn-small">👁️ Veure</a>
+                    <a href="/clientEditar?id={{id}}" class="btn btn-small">📝 Editar</a>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination">
+    {{#if hasPrev}}
+    <a href="/clients?pagina={{prevPage}}{{#if cerca}}&cerca={{cerca}}{{/if}}{{#if vip}}&vip=1{{/if}}" class="btn btn-secondary">Anterior</a>
+    {{/if}}
+    <span class="page-info">Pàgina {{currentPage}}</span>
+    {{#if hasNext}}
+    <a href="/clients?pagina={{nextPage}}{{#if cerca}}&cerca={{cerca}}{{/if}}{{#if vip}}&vip=1{{/if}}" class="btn btn-secondary">Següent</a>
+    {{/if}}
+</div>
